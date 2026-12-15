@@ -10,9 +10,11 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
+
 
 <body>
   <div id="connection-status" class="connection-status-bar hidden">
@@ -53,7 +55,8 @@
             <i class="fas fa-coins"></i>
             <span id="credits-label">— credits</span>
           </div>
-          <button id="memory-btn" type="button" class="ghost-btn icon-only-btn" title="Manage AI Memory" aria-label="Manage personalization and memories">
+          <button id="memory-btn" type="button" class="ghost-btn icon-only-btn" title="Manage AI Memory"
+            aria-label="Manage personalization and memories">
             <i class="fas fa-brain"></i>
             <span id="memory-count-badge" class="badge">0</span>
           </button>
@@ -68,7 +71,8 @@
     <main class="chat-main" role="main" aria-label="Chat Area">
       <header class="chat-header">
         <div class="header-left">
-          <button id="sidebar-toggle-btn" type="button" class="ghost-btn icon-only-btn mobile-only" title="Toggle sidebar" aria-label="Toggle sidebar">
+          <button id="sidebar-toggle-btn" type="button" class="ghost-btn icon-only-btn mobile-only"
+            title="Toggle sidebar" aria-label="Toggle sidebar">
             <i class="fas fa-bars"></i>
           </button>
           <div>
@@ -77,7 +81,8 @@
           </div>
         </div>
         <div class="header-meta">
-          <button id="theme-toggle-btn" type="button" class="ghost-btn icon-only-btn" title="Toggle appearance" aria-label="Toggle light or dark mode">
+          <button id="theme-toggle-btn" type="button" class="ghost-btn icon-only-btn" title="Toggle appearance"
+            aria-label="Toggle light or dark mode">
             <i class="fas fa-circle-half-stroke"></i>
           </button>
           <button id="export-chat-btn" class="ghost-btn icon-only-btn" title="Export Chat" aria-label="Export Chat">
@@ -93,10 +98,14 @@
           <h2>Ask anything about your workspace</h2>
           <p>Jobs, candidates, interviews, offers, and team data — scoped to your company.</p>
           <div class="suggestion-chips">
-            <button type="button" class="suggestion-chip" data-prompt="Show me all open jobs" aria-label="Show me all open jobs">Show me all open jobs</button>
-            <button type="button" class="suggestion-chip" data-prompt="Which candidates are awaiting HOD 1-10 feedback?" aria-label="Pending HOD feedback">Pending HOD scorecards</button>
-            <button type="button" class="suggestion-chip" data-prompt="What interviews are scheduled this week?" aria-label="What interviews are scheduled this week?">Interviews this week</button>
-            <button type="button" class="suggestion-chip" data-prompt="Create a new job posting" aria-label="Create a new job posting">Create a new job</button>
+            <button type="button" class="suggestion-chip" data-prompt="Show me all open jobs"
+              aria-label="Show me all open jobs">Show me all open jobs</button>
+            <button type="button" class="suggestion-chip" data-prompt="Which candidates are awaiting HOD 1-10 feedback?"
+              aria-label="Pending HOD feedback">Pending HOD scorecards</button>
+            <button type="button" class="suggestion-chip" data-prompt="What interviews are scheduled this week?"
+              aria-label="What interviews are scheduled this week?">Interviews this week</button>
+            <button type="button" class="suggestion-chip" data-prompt="Create a new job posting"
+              aria-label="Create a new job posting">Create a new job</button>
           </div>
         </div>
       </section>
@@ -114,11 +123,13 @@
 
       <form id="composer-form" class="composer">
         <div id="slash-menu" class="slash-menu hidden" role="listbox" aria-label="Quick HR commands">
-          <button type="button" class="slash-item" data-command="/open-jobs" data-prompt="Show me all open jobs with department and budget.">
+          <button type="button" class="slash-item" data-command="/open-jobs"
+            data-prompt="Show me all open jobs with department and budget.">
             <span class="slash-cmd">/open-jobs</span>
             <span class="slash-desc">List open requisitions &amp; budgets</span>
           </button>
-          <button type="button" class="slash-item" data-command="/pending-hod" data-prompt="List all interviews awaiting HOD 1-10 scorecard feedback.">
+          <button type="button" class="slash-item" data-command="/pending-hod"
+            data-prompt="List all interviews awaiting HOD 1-10 scorecard feedback.">
             <span class="slash-cmd">/pending-hod</span>
             <span class="slash-desc">Check pending HOD 1–10 scorecards</span>
           </button>
@@ -126,7 +137,8 @@
             <span class="slash-cmd">/create-job</span>
             <span class="slash-desc">Draft &amp; publish a job requisition</span>
           </button>
-          <button type="button" class="slash-item" data-command="/schedule" data-prompt="Schedule an online interview with an HOD from our panel for ">
+          <button type="button" class="slash-item" data-command="/schedule"
+            data-prompt="Schedule an online interview with an HOD from our panel for ">
             <span class="slash-cmd">/schedule</span>
             <span class="slash-desc">Schedule interview with HOD panel</span>
           </button>
@@ -135,7 +147,8 @@
           <button id="voice-btn" type="button" class="composer-action-btn" title="Voice Input" aria-label="Voice input">
             <i class="fas fa-microphone"></i>
           </button>
-          <textarea id="composer-input" rows="1" placeholder="Message Workcosmo AI..." required aria-label="Composer input"></textarea>
+          <textarea id="composer-input" rows="1" placeholder="Message Workcosmo AI..." required
+            aria-label="Composer input"></textarea>
           <button id="send-btn" type="submit" aria-label="Send message">
             <i class="fas fa-arrow-up"></i>
           </button>
@@ -152,7 +165,8 @@
         <button id="close-memory-modal" type="button" class="modal-close-btn">&times;</button>
       </div>
       <div class="modal-body">
-        <p>Workcosmo AI saves key preferences and facts here to personalize your responses. You can view or delete them below.</p>
+        <p>Workcosmo AI saves key preferences and facts here to personalize your responses. You can view or delete them
+          below.</p>
         <div id="memory-list" class="memory-list">
           <!-- Memories list gets populated dynamically -->
         </div>
