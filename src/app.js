@@ -995,12 +995,11 @@ async function sendMessage(message, truncateFromIndex = null) {
       })
     });
 
-    if (res.status === 402) {
-      throw new Error("No AI credits remaining");
-    }
-
     if (!res.ok) {
       const errData = await safeJson(res).catch(() => ({}));
+      if (res.status === 402 && !errData.error) {
+        throw new Error("No AI credits remaining");
+      }
       throw new Error(errData.error || "Chat request failed");
     }
 
