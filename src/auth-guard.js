@@ -65,7 +65,8 @@ export function initAuthGuard(onSuccess) {
 
   (async () => {
     const params = new URLSearchParams(window.location.search);
-    const ssoToken = params.get("ssoToken");
+    const hashParams = new URLSearchParams((window.location.hash || "").replace(/^#/, ""));
+    const ssoToken = hashParams.get("ssoToken") || params.get("ssoToken");
 
     if (ssoToken) {
       if (loader) {
@@ -76,8 +77,10 @@ export function initAuthGuard(onSuccess) {
         const customToken = await performSSOLogin(ssoToken);
         await signInWithCustomToken(auth, customToken);
         params.delete("ssoToken");
+        hashParams.delete("ssoToken");
         const newSearch = params.toString();
-        const cleanUrl = window.location.pathname + (newSearch ? `?${newSearch}` : "");
+        const newHash = hashParams.toString();
+        const cleanUrl = window.location.pathname + (newSearch ? `?${newSearch}` : "") + (newHash ? `#${newHash}` : "");
         window.history.replaceState({}, document.title, cleanUrl);
       } catch (err) {
         console.error("SSO failed:", err);

@@ -42,7 +42,8 @@ const els = {
 
 function apiBase() {
   const host = window.location.hostname.toLowerCase();
-  if (host === "localhost" || host === "127.0.0.1") {
+  const port = window.location.port;
+  if ((host === "localhost" || host === "127.0.0.1") && port !== "3000") {
     return "https://ai.workcosmo.in";
   }
   return "";
@@ -1617,3 +1618,129 @@ initAuthGuard(async ({ user, profile, company, companyId, creditsRemaining }) =>
 
   startNewChat();
 });
+
+/* ── Apple-Design Theme, Mobile Drawer & Slash Command Palette ── */
+
+(function initAppleDesignEnhancements() {
+  const THEME_KEY = "wc_ai_theme";
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("theme-toggle-btn");
+
+  function applyTheme(mode) {
+    const resolved =
+      mode === "dark" ||
+      (mode === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ? "dark"
+        : "light";
+    root.setAttribute("data-theme", resolved);
+    if (themeBtn) {
+      themeBtn.title = `Appearance: ${resolved} (click to switch)`;
+    }
+  }
+
+  let currentMode = localStorage.getItem(THEME_KEY) || "system";
+  applyTheme(currentMode);
+
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    if ((localStorage.getItem(THEME_KEY) || "system") === "system") {
+      applyTheme("system");
+    }
+  });
+
+  themeBtn?.addEventListener("click", () => {
+    const isDark = root.getAttribute("data-theme") === "dark";
+    currentMode = isDark ? "light" : "dark";
+    localStorage.setItem(THEME_KEY, currentMode);
+    applyTheme(currentMode);
+  });
+
+  // Mobile translucent sidebar drawer
+  const sidebar = document.getElementById("sidebar");
+  const backdrop = document.getElementById("sidebar-backdrop");
+  const toggleBtn = document.getElementById("sidebar-toggle-btn");
+
+  function setDrawerOpen(open) {
+    sidebar?.classList.toggle("open", open);
+    backdrop?.classList.toggle("hidden", !open);
+  }
+
+  toggleBtn?.addEventListener("click", () => {
+    setDrawerOpen(!sidebar?.classList.contains("open"));
+  });
+  backdrop?.addEventListener("click", () => setDrawerOpen(false));
+  els.conversationList?.addEventListener("click", () => {
+    if (window.innerWidth <= 860) setDrawerOpen(false);
+  });
+
+  // Slash command palette (/)
+  const slashMenu = document.getElementById("slash-menu");
+  const slashItems = slashMenu ? Array.from(slashMenu.querySelectorAll(".slash-item")) : [];
+  let activeSlashIndex = 0;
+
+  function renderSlashHighlight() {
+    slashItems.forEach((btn, idx) => {
+      btn.classList.toggle("active", idx === activeSlashIndex);
+    });
+  }
+
+  function closeSlashMenu() {
+    slashMenu?.classList.add("hidden");
+  }
+
+  function applySlashItem(item) {
+    if (!item || !els.composerInput) return;
+    const prompt = item.getAttribute("data-prompt") || "";
+    els.composerInput.value = prompt;
+    closeSlashMenu();
+    els.composerInput.focus();
+    els.composerInput.dispatchEvent(new Event("input"));
+  }
+
+  els.composerInput?.addEventListener("input", () => {
+    const val = els.composerInput.value;
+    if (val.startsWith("/") && !val.includes("\n") && val.length <= 20) {
+      const q = val.toLowerCase();
+      let visibleCount = 0;
+      slashItems.forEach((item) => {
+        const cmd = (item.getAttribute("data-command") || "").toLowerCase();
+        const show = cmd.startsWith(q);
+        item.classList.toggle("hidden", !show);
+        if (show) visibleCount++;
+      });
+      if (visibleCount > 0) {
+        activeSlashIndex = slashItems.findIndex((i) => !i.classList.contains("hidden"));
+        renderSlashHighlight();
+        slashMenu?.classList.remove("hidden");
+        return;
+      }
+    }
+    closeSlashMenu();
+  });
+
+  els.composerInput?.addEventListener("keydown", (e) => {
+    if (!slashMenu || slashMenu.classList.contains("hidden")) return;
+    const visible = slashItems.filter((i) => !i.classList.contains("hidden"));
+    if (!visible.length) return;
+
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const curPos = visible.indexOf(slashItems[activeSlashIndex]);
+      const nextPos =
+        e.key === "ArrowDown"
+          ? (curPos + 1) % visible.length
+          : (curPos - 1 + visible.length) % visible.length;
+      activeSlashIndex = slashItems.indexOf(visible[nextPos]);
+      renderSlashHighlight();
+    } else if (e.key === "Enter" || e.key === "Tab") {
+      e.preventDefault();
+      applySlashItem(slashItems[activeSlashIndex] || visible[0]);
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      closeSlashMenu();
+    }
+  });
+
+  slashItems.forEach((item) => {
+    item.addEventListener("click", () => applySlashItem(item));
+  });
+})();

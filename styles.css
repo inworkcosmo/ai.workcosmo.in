@@ -1,17 +1,36 @@
 :root {
-  --bg: #ffffff;           /* Main background color - White */
-  --sidebar-bg: #f9fafb;   /* Sidebar background color - slate-50 */
-  --panel: #f3f4f6;        /* UI panels / input background */
-  --panel-soft: #e5e7eb;
-  --line: rgba(0, 0, 0, 0.08);
-  --text: #0f172a;         /* High contrast text */
-  --muted: #475569;        /* Slate-600 */
-  --accent: #10a37f;       /* ChatGPT primary green */
-  --accent-soft: rgba(16, 163, 127, 0.1);
-  --user-bubble: #f1f5f9;  /* User message bubble */
+  --bg: #f8fafc;
+  --sidebar-bg: rgba(248, 250, 252, 0.78);
+  --panel: #f1f5f9;
+  --panel-soft: #e2e8f0;
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --line: rgba(15, 23, 42, 0.08);
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --user-bubble: #eff6ff;
   --error-bg: #fef2f2;
   --error-border: #fca5a5;
   --error-text: #991b1b;
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --sidebar-bg: rgba(15, 23, 42, 0.8);
+  --panel: #1e293b;
+  --panel-soft: #334155;
+  --surface-glass: rgba(15, 23, 42, 0.78);
+  --line: rgba(255, 255, 255, 0.09);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.18);
+  --user-bubble: rgba(37, 99, 235, 0.18);
+  --error-bg: rgba(127, 29, 29, 0.35);
+  --error-border: rgba(248, 113, 113, 0.4);
+  --error-text: #fecaca;
 }
 
 * {
@@ -22,7 +41,7 @@ body {
   margin: 0;
   height: 100vh;
   overflow: hidden;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
@@ -1483,4 +1502,155 @@ body {
   font-size: 14px;
   width: 16px;
   text-align: center;
+}
+
+/* ── Apple-Design Translucent Materials, Typography & Fluid Motion ── */
+
+.sidebar,
+.chat-header,
+.modal-content,
+.composer-wrapper {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+.chat-header {
+  background: var(--surface-glass);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-left h1 {
+  letter-spacing: -0.025em;
+}
+
+.credit-pill,
+.badge {
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+.suggestion-chip,
+.conversation-open,
+.slash-item {
+  transition: transform 120ms var(--ease-apple), background-color 150ms ease, border-color 150ms ease;
+}
+
+button:active,
+.suggestion-chip:active,
+.conversation-open:active,
+.slash-item:active {
+  transform: scale(0.97);
+}
+
+.composer {
+  position: relative;
+}
+
+.slash-menu {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--surface-glass);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 6px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
+  display: grid;
+  gap: 2px;
+  z-index: 40;
+  animation: applePopIn 180ms var(--ease-apple);
+}
+
+.slash-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.slash-item:hover,
+.slash-item.active {
+  background: var(--accent-soft);
+}
+
+.slash-cmd {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.slash-desc {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.mobile-only {
+  display: none;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 49;
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mobile-only {
+    display: inline-flex;
+  }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform 280ms var(--ease-apple);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+}
+
+@keyframes applePopIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -30,7 +30,8 @@
   </div>
 
   <div id="app-shell" class="app-shell hidden">
-    <aside class="sidebar" role="navigation" aria-label="Sidebar Navigation">
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+    <aside id="sidebar" class="sidebar" role="navigation" aria-label="Sidebar Navigation">
       <div class="sidebar-top">
         <a href="https://space.workcosmo.in" class="sidebar-brand">
           <img src="https://workcosmo.in/src/images/wc_logo.png" alt="Workcosmo">
@@ -66,12 +67,20 @@
 
     <main class="chat-main" role="main" aria-label="Chat Area">
       <header class="chat-header">
-        <div>
-          <p class="eyebrow">Workspace Assistant</p>
-          <h1 id="workspace-title">Workspace</h1>
+        <div class="header-left">
+          <button id="sidebar-toggle-btn" type="button" class="ghost-btn icon-only-btn mobile-only" title="Toggle sidebar" aria-label="Toggle sidebar">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div>
+            <p class="eyebrow">Workspace Assistant</p>
+            <h1 id="workspace-title">Workspace</h1>
+          </div>
         </div>
         <div class="header-meta">
-          <button id="export-chat-btn" class="ghost-btn icon-only-btn" style="margin-right: 12px; font-size: 1.1rem; color: var(--text-muted);" title="Export Chat" aria-label="Export Chat">
+          <button id="theme-toggle-btn" type="button" class="ghost-btn icon-only-btn" title="Toggle appearance" aria-label="Toggle light or dark mode">
+            <i class="fas fa-circle-half-stroke"></i>
+          </button>
+          <button id="export-chat-btn" class="ghost-btn icon-only-btn" title="Export Chat" aria-label="Export Chat">
             <i class="fas fa-download"></i>
           </button>
           <span id="user-label" class="user-label">User</span>
@@ -85,9 +94,9 @@
           <p>Jobs, candidates, interviews, offers, and team data — scoped to your company.</p>
           <div class="suggestion-chips">
             <button type="button" class="suggestion-chip" data-prompt="Show me all open jobs" aria-label="Show me all open jobs">Show me all open jobs</button>
-            <button type="button" class="suggestion-chip" data-prompt="How many candidates are in screening?" aria-label="How many candidates are in screening?">How many candidates are in screening?</button>
-            <button type="button" class="suggestion-chip" data-prompt="What interviews are scheduled this week?" aria-label="What interviews are scheduled this week?">What interviews are scheduled this week?</button>
-            <button type="button" class="suggestion-chip" data-prompt="Create a new job posting" aria-label="Create a new job posting">Create a new job posting</button>
+            <button type="button" class="suggestion-chip" data-prompt="Which candidates are awaiting HOD 1-10 feedback?" aria-label="Pending HOD feedback">Pending HOD scorecards</button>
+            <button type="button" class="suggestion-chip" data-prompt="What interviews are scheduled this week?" aria-label="What interviews are scheduled this week?">Interviews this week</button>
+            <button type="button" class="suggestion-chip" data-prompt="Create a new job posting" aria-label="Create a new job posting">Create a new job</button>
           </div>
         </div>
       </section>
@@ -104,6 +113,24 @@
       </div>
 
       <form id="composer-form" class="composer">
+        <div id="slash-menu" class="slash-menu hidden" role="listbox" aria-label="Quick HR commands">
+          <button type="button" class="slash-item" data-command="/open-jobs" data-prompt="Show me all open jobs with department and budget.">
+            <span class="slash-cmd">/open-jobs</span>
+            <span class="slash-desc">List open requisitions &amp; budgets</span>
+          </button>
+          <button type="button" class="slash-item" data-command="/pending-hod" data-prompt="List all interviews awaiting HOD 1-10 scorecard feedback.">
+            <span class="slash-cmd">/pending-hod</span>
+            <span class="slash-desc">Check pending HOD 1–10 scorecards</span>
+          </button>
+          <button type="button" class="slash-item" data-command="/create-job" data-prompt="Create a new job posting: ">
+            <span class="slash-cmd">/create-job</span>
+            <span class="slash-desc">Draft &amp; publish a job requisition</span>
+          </button>
+          <button type="button" class="slash-item" data-command="/schedule" data-prompt="Schedule an online interview with an HOD from our panel for ">
+            <span class="slash-cmd">/schedule</span>
+            <span class="slash-desc">Schedule interview with HOD panel</span>
+          </button>
+        </div>
         <div class="composer-wrapper">
           <button id="voice-btn" type="button" class="composer-action-btn" title="Voice Input" aria-label="Voice input">
             <i class="fas fa-microphone"></i>
