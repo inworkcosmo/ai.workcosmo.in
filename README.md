@@ -6,7 +6,7 @@ Company-scoped AI chat assistant at `ai.workcosmo.in`.
 
 - **Frontend**: static app with Space SSO (`auth-guard.js`)
 - **API**: Vercel serverless routes under `/api/ai/*`
-- **LLM**: Hugging Face Inference (`HF_API_TOKEN`, `HF_CHAT_MODEL`)
+- **LLM**: OpenRouter (`OPENROUTER_API_KEY`, `OPENROUTER_CHAT_MODEL`)
 - **Database**: Firestore for `aiConversations`, `aiCreditLedger`, and company credit balances
 
 ## Local dev
@@ -23,8 +23,8 @@ API routes require Vercel (`vercel dev`) or deploy to `ai.workcosmo.in` — loca
 ## Vercel env
 
 - `FIREBASE_SERVICE_ACCOUNT` — Firebase Admin JSON
-- `HF_API_TOKEN` — Hugging Face API token
-- `HF_CHAT_MODEL` — optional, default `meta-llama/Llama-3.1-8B-Instruct`
+- `OPENROUTER_API_KEY` — OpenRouter API key
+- `OPENROUTER_CHAT_MODEL` — optional, default `openrouter/free`
 
 ## API
 

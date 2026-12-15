@@ -5,7 +5,7 @@ const {
   reserveAiCredit,
   completeAiCredit,
   refundAiCredit,
-  callHuggingFaceChat,
+  callOpenRouterChat,
   companyAiCreditsRemaining,
   checkRateLimit,
   setCors,
@@ -89,14 +89,14 @@ module.exports = async (req, res) => {
       };
     });
 
-    const model = process.env.HF_CHAT_MODEL || 'meta-llama/Llama-3.1-8B-Instruct';
+    const model = process.env.OPENROUTER_CHAT_MODEL || 'openrouter/free';
 
     // Set streaming headers
     res.setHeader('Content-Type', 'text/event-stream');
     res.setHeader('Cache-Control', 'no-cache');
     res.setHeader('Connection', 'keep-alive');
 
-    const hfResponse = await callHuggingFaceChat({
+    const hfResponse = await callOpenRouterChat({
       model,
       messages: [
         {
