@@ -38,7 +38,7 @@ function companyAiCreditsRemaining(company = {}) {
 async function performSSOLogin(idToken) {
   const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname.toLowerCase());
   const urls = isLocal ? ["http://localhost:8080/api/sso"] : [];
-  urls.push("https://workcosmo.in/api/sso");
+  urls.push("https://www.workcosmo.in/api/sso", "https://workcosmo.in/api/sso");
 
   let lastError = null;
   for (const url of urls) {
@@ -51,6 +51,9 @@ async function performSSOLogin(idToken) {
       if (res.ok) {
         const data = await res.json();
         if (data.customToken) return data.customToken;
+      } else {
+        const errBody = await res.json().catch(() => ({}));
+        lastError = new Error(errBody.error || `SSO failed (${res.status})`);
       }
     } catch (err) {
       lastError = err;
