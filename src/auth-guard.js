@@ -35,10 +35,11 @@ function companyAiCreditsRemaining(company = {}) {
   return Number(company.aiCredits || 0);
 }
 
-async function performSSOLogin(idToken) {
+async function performSSOLogin(idToken, companyId = "") {
   const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname.toLowerCase());
-  const urls = isLocal ? ["http://localhost:8080/api/sso"] : [];
-  urls.push("https://www.workcosmo.in/api/sso", "https://workcosmo.in/api/sso");
+  const urls = isLocal
+    ? ["http://localhost:8080/api/sso", "https://www.workcosmo.in/api/sso"]
+    : ["https://www.workcosmo.in/api/sso", "https://workcosmo.in/api/sso"];
 
   let lastError = null;
   for (const url of urls) {
@@ -46,7 +47,7 @@ async function performSSOLogin(idToken) {
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ idToken })
+        body: JSON.stringify({ idToken, companyId })
       });
       if (res.ok) {
         const data = await res.json();
@@ -69,22 +70,28 @@ export function initAuthGuard(onSuccess) {
   (async () => {
     const params = new URLSearchParams(window.location.search);
     const hashParams = new URLSearchParams((window.location.hash || "").replace(/^#/, ""));
+    const directCustomToken = hashParams.get("customToken") || params.get("customToken");
     const ssoToken = hashParams.get("ssoToken") || params.get("ssoToken");
+    const urlCid = getCompanyId();
 
-    if (ssoToken) {
+    if (directCustomToken || ssoToken) {
       if (loader) {
         const statusEl = loader.querySelector("p") || loader;
         statusEl.textContent = "Signing in with Space Single Sign-On...";
       }
+      // Clear tokens from URL immediately
+      params.delete("customToken");
+      params.delete("ssoToken");
+      hashParams.delete("customToken");
+      hashParams.delete("ssoToken");
+      const newSearch = params.toString();
+      const newHash = hashParams.toString();
+      const cleanUrl = window.location.pathname + (newSearch ? `?${newSearch}` : "") + (newHash ? `#${newHash}` : "");
+      window.history.replaceState({}, document.title, cleanUrl);
+
       try {
-        const customToken = await performSSOLogin(ssoToken);
+        const customToken = directCustomToken || await performSSOLogin(ssoToken, urlCid);
         await signInWithCustomToken(auth, customToken);
-        params.delete("ssoToken");
-        hashParams.delete("ssoToken");
-        const newSearch = params.toString();
-        const newHash = hashParams.toString();
-        const cleanUrl = window.location.pathname + (newSearch ? `?${newSearch}` : "") + (newHash ? `#${newHash}` : "");
-        window.history.replaceState({}, document.title, cleanUrl);
       } catch (err) {
         console.error("SSO failed:", err);
         alert("SSO login failed: " + err.message);
@@ -100,7 +107,11 @@ export function initAuthGuard(onSuccess) {
       }
 
       try {
-        const userSnap = await getDoc(doc(db, "users", user.uid));
+        const urlCompanyId = getCompanyId();
+        const [userSnap, prefetchedCompanySnap] = await Promise.all([
+          getDoc(doc(db, "users", user.uid)),
+          urlCompanyId ? getDoc(doc(db, "companies", urlCompanyId)) : Promise.resolve(null)
+        ]);
         if (!userSnap.exists()) {
           await signOut(auth);
           window.location.href = "https://space.workcosmo.in";
@@ -115,14 +126,15 @@ export function initAuthGuard(onSuccess) {
         }
 
         const userCompanyId = String(profile.companyId || profile.clientId || profile.subdomain || "").toLowerCase().trim();
-        const urlCompanyId = getCompanyId();
         if (urlCompanyId && userCompanyId !== urlCompanyId) {
           await signOut(auth);
           window.location.href = `https://space.workcosmo.in?companyId=${urlCompanyId}`;
           return;
         }
 
-        const companySnap = await getDoc(doc(db, "companies", userCompanyId));
+        const companySnap = prefetchedCompanySnap && urlCompanyId === userCompanyId
+          ? prefetchedCompanySnap
+          : await getDoc(doc(db, "companies", userCompanyId));
         if (!companySnap.exists()) {
           await signOut(auth);
           window.location.href = "https://space.workcosmo.in";
