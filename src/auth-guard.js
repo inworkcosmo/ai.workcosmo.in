@@ -79,19 +79,20 @@ export function initAuthGuard(onSuccess) {
         const statusEl = loader.querySelector("p") || loader;
         statusEl.textContent = "Signing in with Space Single Sign-On...";
       }
-      // Clear tokens from URL immediately
-      params.delete("customToken");
-      params.delete("ssoToken");
-      hashParams.delete("customToken");
-      hashParams.delete("ssoToken");
-      const newSearch = params.toString();
-      const newHash = hashParams.toString();
-      const cleanUrl = window.location.pathname + (newSearch ? `?${newSearch}` : "") + (newHash ? `#${newHash}` : "");
-      window.history.replaceState({}, document.title, cleanUrl);
 
       try {
         const customToken = directCustomToken || await performSSOLogin(ssoToken, urlCid);
         await signInWithCustomToken(auth, customToken);
+
+        // Clear tokens from URL after sign-in completes
+        params.delete("customToken");
+        params.delete("ssoToken");
+        hashParams.delete("customToken");
+        hashParams.delete("ssoToken");
+        const newSearch = params.toString();
+        const newHash = hashParams.toString();
+        const cleanUrl = window.location.pathname + (newSearch ? `?${newSearch}` : "") + (newHash ? `#${newHash}` : "");
+        window.history.replaceState({}, document.title, cleanUrl);
       } catch (err) {
         console.error("SSO failed:", err);
         alert("SSO login failed: " + err.message);
